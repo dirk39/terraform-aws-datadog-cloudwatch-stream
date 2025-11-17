@@ -100,8 +100,6 @@ module "datadog_metric_stream_us_west_2" {
 | dd_site | Define your Datadog Site to send data to. For example, datadoghq.eu, us5.datadoghq.com, or ap1.datadoghq.com | `string` | `"datadoghq.com"` | no |
 | filter_method | "Include" for an inclusion filter or "Exclude" for an exclusion filter for the following namespaces | `string` | `"Include"` | no |
 | namespaces | List of namespaces to use for filtering. Leave empty if you do not need to filter by namespace | `list(string)` | `[]` | no |
-| service_role_arn | ARN of the IAM role for Kinesis Firehose. If not provided, the role will be created. For multi-region deployments, create the role once and pass the ARN to all module instances | `string` | `null` | no |
-| metric_stream_role_arn | ARN of the IAM role for CloudWatch Metric Stream. If not provided, the role will be created. For multi-region deployments, create the role once and pass the ARN to all module instances | `string` | `null` | no |
 | statistics_configurations | List of statistics configurations for the metric stream. Each configuration specifies metrics and additional statistics to include | `list(object({...}))` | `[]` | no |
 | s3_backup_bucket_name | Name of the S3 bucket for backing up failed Firehose deliveries. If not provided, defaults to `datadog-aws-metric-stream-backup-{account-id}-{region}` | `string` | `null` | no |
 | service_role_name | Name of the IAM role for Kinesis Firehose service | `string` | `"DatadogServiceRole"` | no |
@@ -168,7 +166,7 @@ The module automatically configures additional statistics (percentiles) for the 
 ## Notes
 
 - **Enabled Variable**: Set `enabled = false` to disable all resource creation. When disabled, all outputs will return `null`. This is useful for conditionally deploying the module based on environment or feature flags.
-- **IAM Roles**: IAM roles are global AWS resources. For multi-region deployments, create the roles once (in the first module call) and pass the ARNs to subsequent module instances to avoid conflicts
+- **IAM Roles**: IAM roles are created automatically when `enabled = true`. For multi-region deployments, each region will create its own roles (IAM roles are global, so they can be used across regions within the same account).
 - For multi-region deployments, you need to call the module multiple times with different provider configurations
 - The S3 backup bucket name is configurable via the `s3_backup_bucket_name` variable. If not provided, it defaults to `datadog-aws-metric-stream-backup-{account-id}-{region}` to ensure uniqueness
 - Namespace filtering supports any number of namespaces via the `namespaces` list variable

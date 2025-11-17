@@ -22,7 +22,7 @@ resource "aws_cloudwatch_metric_stream" "datadog_metrics_stream" {
   count         = var.enabled ? 1 : 0
   name          = "datadog-metrics-stream"
   firehose_arn  = aws_kinesis_firehose_delivery_stream.datadog_metrics_stream[0].arn
-  role_arn      = local.metric_stream_role_arn
+  role_arn      = aws_iam_role.metric_stream_role[0].arn
   output_format = "opentelemetry0.7"
 
   dynamic "include_filter" {

@@ -21,7 +21,7 @@ resource "aws_kinesis_firehose_delivery_stream" "datadog_metrics_stream" {
     }
 
     s3_configuration {
-      role_arn            = local.service_role_arn
+      role_arn            = aws_iam_role.service_role[0].arn
       bucket_arn          = aws_s3_bucket.datadog_stream_backup[0].arn
       error_output_prefix = "datadog_stream"
       buffering_size      = 4

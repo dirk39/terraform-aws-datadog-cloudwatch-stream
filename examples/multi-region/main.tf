@@ -180,42 +180,50 @@ module "datadog_metric_stream_us_east_1" {
   statistics_configurations = local.default_statistics_configurations
 }
 
-# Deploy to us-west-2 (reuse IAM roles from us-east-1)
+# Deploy to us-west-2
+# Note: IAM roles are global, so only the first region will create them successfully.
+# Subsequent regions will use the same role names (created by the first region).
 module "datadog_metric_stream_us_west_2" {
   source = "../../"
   providers = {
     aws = aws.us_west_2
   }
 
-  api_key                = var.datadog_api_key
-  dd_site                = var.datadog_site
-  service_role_arn       = module.datadog_metric_stream_us_east_1.service_role_arn
-  metric_stream_role_arn = module.datadog_metric_stream_us_east_1.metric_stream_role_arn
+  api_key = var.datadog_api_key
+  dd_site = var.datadog_site
 
   filter_method = "Include"
   namespaces    = ["AWS/EC2", "AWS/Lambda", "AWS/S3"]
 
   # Optional: Configure statistics (using default reference values)
   statistics_configurations = local.default_statistics_configurations
+
+  # Optional: Use different role names to avoid conflicts, or let the first region create them
+  # service_role_name            = "DatadogServiceRole"
+  # metric_stream_role_name      = "DatadogMetricStreamRole"
 }
 
-# Deploy to eu-west-1 (reuse IAM roles from us-east-1)
+# Deploy to eu-west-1
+# Note: IAM roles are global, so only the first region will create them successfully.
+# Subsequent regions will use the same role names (created by the first region).
 module "datadog_metric_stream_eu_west_1" {
   source = "../../"
   providers = {
     aws = aws.eu_west_1
   }
 
-  api_key                = var.datadog_api_key
-  dd_site                = var.datadog_site
-  service_role_arn       = module.datadog_metric_stream_us_east_1.service_role_arn
-  metric_stream_role_arn = module.datadog_metric_stream_us_east_1.metric_stream_role_arn
+  api_key = var.datadog_api_key
+  dd_site = var.datadog_site
 
   filter_method = "Include"
   namespaces    = ["AWS/EC2", "AWS/Lambda", "AWS/S3"]
 
   # Optional: Configure statistics (using default reference values)
   statistics_configurations = local.default_statistics_configurations
+
+  # Optional: Use different role names to avoid conflicts, or let the first region create them
+  # service_role_name            = "DatadogServiceRole"
+  # metric_stream_role_name      = "DatadogMetricStreamRole"
 }
 
 # Outputs

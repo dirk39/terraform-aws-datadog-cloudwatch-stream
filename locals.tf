@@ -21,9 +21,5 @@ locals {
 
   # For IAM policy: if custom bucket name provided, use exact name; otherwise use pattern with wildcard for region
   s3_bucket_pattern = var.s3_backup_bucket_name != null ? var.s3_backup_bucket_name : "datadog-aws-metric-stream-backup-${data.aws_caller_identity.current.account_id}-*"
-
-  # Local values for role ARNs
-  service_role_arn       = var.enabled ? (var.service_role_arn != null ? var.service_role_arn : (length(aws_iam_role.service_role) > 0 ? aws_iam_role.service_role[0].arn : "")) : ""
-  metric_stream_role_arn = var.enabled ? (var.metric_stream_role_arn != null ? var.metric_stream_role_arn : (length(aws_iam_role.metric_stream_role) > 0 ? aws_iam_role.metric_stream_role[0].arn : "")) : ""
 }
 

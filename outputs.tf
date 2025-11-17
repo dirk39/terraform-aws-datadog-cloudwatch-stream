@@ -1,11 +1,11 @@
 output "service_role_arn" {
   description = "ARN of the IAM role used by Kinesis Firehose"
-  value       = var.enabled ? local.service_role_arn : null
+  value       = var.enabled && length(aws_iam_role.service_role) > 0 ? aws_iam_role.service_role[0].arn : null
 }
 
 output "metric_stream_role_arn" {
   description = "ARN of the IAM role used by CloudWatch Metric Stream"
-  value       = var.enabled ? local.metric_stream_role_arn : null
+  value       = var.enabled && length(aws_iam_role.metric_stream_role) > 0 ? aws_iam_role.metric_stream_role[0].arn : null
 }
 
 output "firehose_stream_arn" {

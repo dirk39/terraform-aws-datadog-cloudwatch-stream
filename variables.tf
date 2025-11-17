@@ -41,17 +41,6 @@ variable "dd_site" {
   }
 }
 
-variable "service_role_arn" {
-  description = "ARN of the IAM role for Kinesis Firehose. If not provided, the role will be created. For multi-region deployments, create the role once and pass the ARN to all module instances."
-  type        = string
-  default     = null
-}
-
-variable "metric_stream_role_arn" {
-  description = "ARN of the IAM role for CloudWatch Metric Stream. If not provided, the role will be created. For multi-region deployments, create the role once and pass the ARN to all module instances."
-  type        = string
-  default     = null
-}
 
 variable "statistics_configurations" {
   description = "List of statistics configurations for the metric stream. Each configuration specifies metrics and additional statistics to include."

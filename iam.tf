@@ -1,6 +1,6 @@
-# IAM Role for Firehose Service (only created if not provided and enabled)
+# IAM Role for Firehose Service (only created if enabled)
 resource "aws_iam_role" "service_role" {
-  count = var.enabled && var.service_role_arn == null ? 1 : 0
+  count = var.enabled ? 1 : 0
   name  = var.service_role_name
 
   assume_role_policy = jsonencode({
@@ -18,7 +18,7 @@ resource "aws_iam_role" "service_role" {
 }
 
 resource "aws_iam_role_policy" "service_role_s3_policy" {
-  count = var.enabled && var.service_role_arn == null ? 1 : 0
+  count = var.enabled ? 1 : 0
   name  = var.service_role_policy_name
   role  = aws_iam_role.service_role[0].id
 
@@ -44,9 +44,9 @@ resource "aws_iam_role_policy" "service_role_s3_policy" {
   })
 }
 
-# IAM Role for CloudWatch Metric Stream (only created if not provided and enabled)
+# IAM Role for CloudWatch Metric Stream (only created if enabled)
 resource "aws_iam_role" "metric_stream_role" {
-  count       = var.enabled && var.metric_stream_role_arn == null ? 1 : 0
+  count       = var.enabled ? 1 : 0
   name        = var.metric_stream_role_name
   description = "A metric stream role"
 
@@ -65,7 +65,7 @@ resource "aws_iam_role" "metric_stream_role" {
 }
 
 resource "aws_iam_role_policy" "metric_stream_role_firehose_policy" {
-  count = var.enabled && var.metric_stream_role_arn == null ? 1 : 0
+  count = var.enabled ? 1 : 0
   name  = var.metric_stream_role_policy_name
   role  = aws_iam_role.metric_stream_role[0].id
 
