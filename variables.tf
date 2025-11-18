@@ -10,7 +10,7 @@ variable "api_key" {
   sensitive   = true
   default     = ""
   validation {
-    condition     = !var.enabled || length(var.api_key) > 0
+    condition     = length(var.api_key) > 0
     error_message = "ApiKey is required when enabled is true"
   }
 }
@@ -82,5 +82,17 @@ variable "metric_stream_role_policy_name" {
   description = "Name of the IAM policy attached to the metric stream role for Firehose access"
   type        = string
   default     = "datadog_stream_firehose_policy"
+}
+
+variable "log_group_name" {
+  description = "Name of the CloudWatch Log Group for Firehose delivery logs"
+  type        = string
+  default     = "datadog-metric-stream"
+}
+
+variable "metric_stream_name" {
+  description = "Name of the CloudWatch Metric Stream and Kinesis Firehose delivery stream"
+  type        = string
+  default     = "datadog-metrics-stream"
 }
 

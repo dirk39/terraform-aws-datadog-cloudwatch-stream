@@ -78,7 +78,7 @@ resource "aws_iam_role_policy" "metric_stream_role_firehose_policy" {
           "firehose:PutRecord",
           "firehose:PutRecordBatch"
         ]
-        Resource = "arn:aws:firehose:*:${data.aws_caller_identity.current.account_id}:deliverystream/datadog-metrics-stream"
+        Resource = "arn:aws:firehose:*:${data.aws_caller_identity.current.account_id}:deliverystream/${var.metric_stream_name}"
       }
     ]
   })

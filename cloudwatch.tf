@@ -1,7 +1,7 @@
 # CloudWatch Log Group and Log Streams
 resource "aws_cloudwatch_log_group" "datadog_stream_logs" {
   count             = var.enabled ? 1 : 0
-  name              = "datadog-metric-stream"
+  name              = var.log_group_name
   retention_in_days = 14
 }
 
@@ -20,7 +20,7 @@ resource "aws_cloudwatch_log_stream" "s3_backup" {
 # CloudWatch Metric Stream
 resource "aws_cloudwatch_metric_stream" "datadog_metrics_stream" {
   count         = var.enabled ? 1 : 0
-  name          = "datadog-metrics-stream"
+  name          = var.metric_stream_name
   firehose_arn  = aws_kinesis_firehose_delivery_stream.datadog_metrics_stream[0].arn
   role_arn      = aws_iam_role.metric_stream_role[0].arn
   output_format = "opentelemetry0.7"
@@ -28,14 +28,14 @@ resource "aws_cloudwatch_metric_stream" "datadog_metrics_stream" {
   dynamic "include_filter" {
     for_each = local.namespace_filters
     content {
-      namespace = each.value
+      namespace = include_filter.value
     }
   }
 
   dynamic "exclude_filter" {
     for_each = local.exclude_filters
     content {
-      namespace = each.value
+      namespace = exclude_filter.value
     }
   }
 

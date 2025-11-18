@@ -1,7 +1,7 @@
 # Kinesis Firehose Delivery Stream
 resource "aws_kinesis_firehose_delivery_stream" "datadog_metrics_stream" {
   count = var.enabled ? 1 : 0
-  name  = "datadog-metrics-stream"
+  name  = var.metric_stream_name
 
   destination = "http_endpoint"
 

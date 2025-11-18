@@ -106,6 +106,8 @@ module "datadog_metric_stream_us_west_2" {
 | service_role_policy_name | Name of the IAM policy attached to the service role for S3 access | `string` | `"datadog_stream_s3_policy"` | no |
 | metric_stream_role_name | Name of the IAM role for CloudWatch Metric Stream | `string` | `"DatadogMetricStreamRole"` | no |
 | metric_stream_role_policy_name | Name of the IAM policy attached to the metric stream role for Firehose access | `string` | `"datadog_stream_firehose_policy"` | no |
+| log_group_name | Name of the CloudWatch Log Group for Firehose delivery logs | `string` | `"datadog-metric-stream"` | no |
+| metric_stream_name | Name of the CloudWatch Metric Stream and Kinesis Firehose delivery stream | `string` | `"datadog-metrics-stream"` | no |
 
 ## Outputs
 
@@ -126,12 +128,12 @@ module "datadog_metric_stream_us_west_2" {
   - `DatadogMetricStreamRole` - Used by CloudWatch Metric Stream for Firehose access
 
 - **CloudWatch**:
-  - Log Group: `datadog-metric-stream` (14-day retention)
+  - Log Group: Configurable via `log_group_name` variable (defaults to `datadog-metric-stream`, 14-day retention)
   - Log Streams: `http_endpoint_delivery`, `s3_backup`
-  - Metric Stream: `datadog-metrics-stream` (OpenTelemetry 0.7 format)
+  - Metric Stream: Configurable via `metric_stream_name` variable (defaults to `datadog-metrics-stream`, OpenTelemetry 0.7 format)
 
 - **Kinesis Firehose**:
-  - Delivery Stream: `datadog-metrics-stream`
+  - Delivery Stream: Configurable via `metric_stream_name` variable (defaults to `datadog-metrics-stream`)
   - HTTP endpoint configuration pointing to Datadog
   - S3 backup for failed deliveries
 
